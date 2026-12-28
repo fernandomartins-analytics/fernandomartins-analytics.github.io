@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GaYme Changing Business | Fernando Martins</title>
+<!-- CSS controla as cores, os tamanhos e a disposição da página. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&amp;family=DM+Sans:wght@400;500;700;900&amp;display=swap">
+<style>
+:root{--ink:#152640;--blue:#204dc1;--teal:#007f76;--mint:#58dfc6;--rule:#bfd8d5}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#edf9f6;font:17px/1.55 'DM Sans',Arial,sans-serif}
+main,nav,footer{width:min(1070px,89%);margin:auto}
+nav,footer,.strip{display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+nav,footer{min-height:82px;padding:18px 0}
+nav{border-bottom:1px solid var(--rule)}
+nav strong{font-size:30px;letter-spacing:-2px;margin-right:auto;font-weight:900}
+nav span{color:#ff713e}
+a{color:inherit;text-decoration:none;font-weight:500}
+a:hover{text-decoration:underline;text-underline-offset:5px}
+header{display:grid;grid-template-columns:52% 46%;gap:2%;align-items:center;padding:clamp(24px,3vw,40px) 0}
+.art{display:block;width:100%;height:auto;transform:translateX(3%)}
+small{font:500 14px/1.45 'DM Mono',monospace;text-transform:uppercase;letter-spacing:1px}
+header small:before,.strip span{display:inline-block;width:10px;height:10px;background:#f5b22d;border-radius:50%}
+header small:before{content:'';margin-right:10px}
+h1{font-size:clamp(72px,9.3vw,112px);letter-spacing:-.05em;line-height:.89;color:var(--blue);margin:27px 0 23px}
+em{font-style:normal;color:var(--teal)}
+p{max-width:56ch}
+header p{max-width:470px;font-size:19px;line-height:1.47;font-weight:500;margin:0 0 22px}
+.cta{display:inline-block;background:var(--mint);color:var(--ink);font-weight:700;font-size:16px;border-radius:9px;padding:13px 22px}
+.cta:hover{background:var(--blue);color:white;text-decoration:none}
+.strip{border-top:1px solid var(--rule);padding:30px 0;justify-content:space-between;color:var(--teal);gap:10px}
+.strip span{font-size:0;width:8px;height:8px;background:var(--blue)}
+.strip span:nth-of-type(2){background:#ff713e}
+.strip span:last-of-type{background:#f5b22d}
+article{border:1px solid var(--rule);padding:clamp(20px,4vw,48px);background:#ffffffb8;border-radius:28px}
+article small,article strong{color:var(--teal)}
+h2,h3{letter-spacing:-.045em;line-height:1.07;margin:20px 0}
+h2{font-size:clamp(36px,5vw,65px);color:var(--blue)}
+h3{font-size:clamp(27px,3vw,38px)}
+.grid{display:grid;grid-template-columns:45% 50%;gap:5%;align-items:center}
+figure{background:#e8f4ff;padding:22px;border-radius:20px;margin:0}
+figcaption{font-weight:bold}
+button{cursor:pointer;color:inherit;background:transparent;border:1px solid var(--blue);border-radius:8px;margin:13px 0;padding:9px 13px;font:inherit;font-size:14px}
+button[aria-pressed=true]{background:var(--blue);color:white}
+.line{width:100%;display:grid;grid-template-columns:26% 54% 20%;align-items:center;border:0;padding:6px;margin:0;font-size:13px;text-align:left}
+.line span{height:12px;background:var(--blue);justify-self:end;border-radius:4px}
+.line:hover,.line[aria-pressed=true]{background:#fff;color:var(--ink)}
+.line[aria-pressed=true] span{background:#ff713e}
+.line b{text-align:right}
+#stats,details{border-top:1px solid var(--rule);padding-top:14px;margin-top:16px;font-size:15px}
+#stats p{margin:0 0 6px}
+#stats div,footer{display:flex;justify-content:space-between}
+#stats,.line{font-variant-numeric:tabular-nums}
+.note{font-size:14px;margin-bottom:0}
+summary{cursor:pointer;font-weight:bold}
+details p{max-width:84ch}
+section{padding:42px 0;border-bottom:1px solid var(--rule)}
+:focus-visible{outline:3px solid #af460e;outline-offset:3px}
+@media(max-width:900px){.grid{grid-template-columns:1fr;gap:16px}.strip small{font-size:11px}header p{font-size:17px}}
+@media(max-width:740px){header{grid-template-columns:1fr;gap:25px}h1{font-size:min(19vw,100px)}.art{max-width:425px;justify-self:center;transform:none}nav,footer{gap:15px;font-size:14px;min-height:60px}nav strong{font-size:24px}small{font-size:12px}.strip{display:grid;grid-template-columns:1fr 1fr;padding:18px 0}.strip span{display:none}.strip small{font-size:10px;letter-spacing:.3px}figure{padding:12px}.line{padding:6px 1px;font-size:12px;grid-template-columns:29% 48% 23%}#stats{font-size:13px}article{padding:16px}body{font-size:16px}h2{font-size:9vw}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.cta{transition:background .2s,color .2s}}
+nav{gap:clamp(12px,2vw,30px)}
+nav strong a{font-weight:900}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:white;border-radius:20px;padding:26px;border:1px solid var(--rule);display:flex;flex-direction:column}
+.card small{color:var(--teal);font-size:12px}
+.card h3{margin:12px 0;font-size:clamp(26px,3vw,36px)}
+.card p{margin:0 0 25px}
+.card b{color:var(--blue);margin-top:auto}.card:hover{border-color:var(--blue);text-decoration:none}
+.card:before{content:'';height:7px;width:62px;background:var(--tone);border-radius:8px;margin-bottom:20px}
+details{font-size:17px}summary{padding-bottom:10px}summary small{display:inline-block;min-width:145px;color:var(--teal)}
+article{margin-top:32px}article h1{font-size:clamp(34px,6vw,72px);line-height:1.04}
+article h2{font-size:clamp(27px,3vw,38px);color:var(--ink)}
+.metric{display:grid;grid-template-columns:66px 1fr 78px;gap:8px;align-items:center;font-size:14px;margin:17px 0}
+.metric b{text-align:right}.metric span{background:#cddfed;border-radius:4px}.metric i{background:var(--blue);height:16px;border-radius:4px;display:block}
+.metric i.peak{background:var(--teal)}.end{margin:26px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;color:var(--blue)}
+#contact{padding-bottom:56px}#contact a{margin:6px 12px 6px 0}article p{max-width:70ch}
+@media(max-width:740px){.cards{grid-template-columns:1fr}nav{font-size:13px}nav strong{font-size:21px}summary small{display:block}.metric{grid-template-columns:50px 1fr 60px;font-size:12px;gap:4px}.card{padding:20px}}
+@media print{nav,footer,.cta,.art,.strip,#work,#contact{display:none}header,section,.grid{display:block;padding:0}body{font-size:11pt;background:white}h1,header h1{font-size:30pt;line-height:1;margin:8px 0}h1 br{display:none}h1 em:before{content:" "}h2,h3{font-size:16pt;margin:10px 0}details{break-inside:avoid;font-size:11pt}details p{margin:3px 0}p{max-width:none}}
+</style>
+</head>
+<body id="top">
+<!-- HTML contém o texto. Podes alterar a apresentação no parágrafo abaixo do nome. -->
+<nav><strong><a href="index.html">FM<span>.</span></a></strong><a href="index.html#work">All projects</a><a href="index.html#contact">Contact</a></nav><main><article id="work">
+<small>01 &nbsp; / &nbsp; People analytics &nbsp; · &nbsp; Python &amp; pandas</small>
+<h1>GaYme Changing Business</h1>
+<div class="grid"><div>
+<h2>Can a global pay figure hide a local gap?</h2>
+<p>Our team analysed the 2022 Stack Overflow Developer Survey for a fictional tech employer. We compared median annual pay among respondents with 5–9 years of professional coding experience.</p>
+<p>Across all countries, LGBQ+ respondents reported <strong>9.1% higher median pay</strong> than heterosexual respondents. In each of the seven countries with at least 30 responses per group, the difference went the other way.</p>
+</div>
+<figure><figcaption>Median pay difference · 5–9 years</figcaption>
+<button aria-pressed="true" id="local">By country</button> <button aria-pressed="false" id="global">All countries</button>
+<div id="chart"></div><div id="stats" aria-live="polite"></div>
+<p class="note">Select a bar to see median annual pay in USD and sample sizes. The global figure includes smaller markets.</p>
+</figure></div>
+<h2>Where to start a pay review</h2>
+<p>Compare pay within each market for similar roles and seniority levels. A voluntary survey can point to questions worth asking, but it cannot establish why these differences exist.</p>
+<details><summary>Methods, data source &amp; team credits</summary>
+<p>We used Python and pandas to filter 73,268 survey responses to 37,498 records. The chart uses 8,593 respondents in the selected experience band with annual pay in USD. The pooled medians were $75,384 (LGBQ+) and $69,102 (heterosexual). Each difference equals the ratio of the two medians minus one, expressed as a percentage.</p>
+<p>Source: Stack Overflow Annual Developer Survey 2022. TechOf AI Data Analyst group project, December 2026. Gonçalo Melo, Juliana Teixeira and José Fernando Martins.</p></details>
+</article><div class="end"><a href="index.html#work">← All projects</a><a href="nyc-taxi.html">NYC Taxi →</a></div></main><footer>Fernando Martins · Porto, Portugal<a href="#top">Back to top ↑</a></footer><script>
+// País, mediana e respostas do grupo LGBQ+, mediana e respostas do grupo heterossexual.
+const markets=[
+ ['India',20124,33,27664.5,516],['France',45857,31,52764.5,270],
+ ['Canada',85893,33,98386,305],['UK',76012,84,84807,541],
+ ['Brazil',27420,39,29916,265],['Germany',64252.5,46,69318,643],
+ ['USA',135000,245,140000,1675]
+];
+const pooled=['Global',75384,765,69102,7828];
+const el=id=>document.getElementById(id);
+const usd=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0});
+function selectRow(row){
+ const [name,a,n,b,m]=row;
+ for(const bar of el('chart').children) bar.setAttribute('aria-pressed',bar.dataset.market===name);
+ el('stats').innerHTML='<p><strong>'+name+' · Annual median (USD)</strong></p>'+
+ '<div><span>LGBQ+ (n = '+n.toLocaleString('en-US')+')</span><b>'+usd(a)+'</b></div>'+
+ '<div><span>Heterosexual (n = '+m.toLocaleString('en-US')+')</span><b>'+usd(b)+'</b></div>';
+}
+function draw(local){
+ el('local').setAttribute('aria-pressed',local);
+ el('global').setAttribute('aria-pressed',!local);
+ const rows=local?markets:[pooled];
+ el('chart').replaceChildren();
+ for(const row of rows){
+  const [name,a,n,b]=row;
+  const diff=100*(a/b-1);
+  const bar=document.createElement('button');
+  bar.className='line';bar.dataset.market=name;
+  bar.innerHTML=name+'<span style="width:'+Math.abs(diff)/30*100+'%;'+(local?'':'background:#007f76;justify-self:start')+'"></span><b>'+(diff>0?'+':'')+diff.toFixed(1)+'%</b>';
+  bar.onclick=()=>selectRow(row);
+  el('chart').append(bar);
+ }
+ selectRow(rows[0]);
+}
+el('global').onclick=()=>draw(false);
+el('local').onclick=()=>draw(true);
+draw(true);
+</script></body></html>
