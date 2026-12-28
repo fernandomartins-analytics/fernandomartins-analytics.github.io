@@ -10,7 +10,7 @@ Each link opens a walkthrough on this page. Expand the technical examples to ins
 
 | Project | What to look for |
 | --- | --- |
-| [TechOf · GaYme Changing Business · Python](#gayme-changing) | A global median suggested higher pay for LGBQ+ developers. In each of seven eligible countries, the comparison went the other way for people with 5–9 years of experience. |
+| [TechOf · GaYme Changing Business · Python + Power BI](#gayme-changing) | A global median suggested higher pay for LGBQ+ developers. In each of seven eligible countries, the comparison went the other way for people with 5–9 years of experience. |
 | [TechOf · NYC Taxi · Power BI](#nyc-taxi) | The busiest hour was 3 pm. The highest average charge was around 4 am. The two dashboards answer different scheduling questions. |
 | [TechOf · Global Superstore · Excel](#global-superstore) | Order IDs repeat across markets. We built a two-field return match before comparing net sales, profit and volume. |
 | [TechOf · Titanic · Python](#titanic) | First-class survival exceeded third-class survival by 38.8 percentage points. The analysis also shows why the treatment of missing ages matters. |
@@ -18,13 +18,13 @@ Each link opens a walkthrough on this page. Expand the technical examples to ins
 
 <a id="gayme-changing"></a>
 
-## TechOf · GaYme Changing Business · Python
+## TechOf · GaYme Changing Business · Python + Power BI
 
 A global median suggested higher pay for LGBQ+ developers. In each of seven eligible countries, the comparison went the other way for people with 5–9 years of experience.
 
 **Data** — Stack Overflow Developer Survey 2022 · 73,268 responses and a separate survey schema.
 
-**Deliverables** — A Python notebook, summary tables and charts, a data model for Power BI and an executive presentation for a fictional technology employer.
+**Deliverables** — A Python notebook, summary tables and charts, a Power BI report and an executive presentation for a fictional technology employer.
 
 ### Tools and workflow
 
@@ -32,7 +32,7 @@ A global median suggested higher pay for LGBQ+ developers. In each of seven elig
 2. **pandas · Preparation** — We selected full-time professional developers and separated explicit survey responses into two groups. We converted years of coding experience to numeric values and used pd.cut to create four bands. For multiple job titles, str.split and explode created one row per role while preserving the respondent ID.
 3. **pandas · Pay and representation** — We used groupby, median and unstack to compare annual compensation. Counting distinct IDs with nunique let us require at least 30 respondents per group in each market. A row-normalised crosstab gave the share of managers within each group.
 4. **Seaborn & Matplotlib** — We sorted the pay gaps, plotted horizontal bars by market and role, and exported PNG charts. We also exported CSV tables so that the numbers behind each visual could be checked separately.
-5. **Power BI & PowerPoint** — We prepared summary data in Python for a Power BI report covering representation, pay and management roles. The team presentation documented the report as a work in progress and set out questions for HR to investigate.
+5. **Power BI & PowerPoint** — We prepared summary data in Python for a Power BI report covering representation, pay and management roles. We used Power BI to organise the analysis into four views: Executive Overview, Talent Representation, Pay Equity and Career Progression.
 
 <details>
 <summary>Inspect the Python calculations</summary>
