@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fernando Martins — Strategy &amp; People Analytics</title>
+<!-- CSS controla as cores, os tamanhos e a disposição da página. -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf8f1;color:#291936;font:17px/1.55 Arial,sans-serif}
+main,nav,footer{width:min(1120px,90%);margin:auto}
+nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+nav,footer{padding:24px 0;font-size:15px}
+nav{border-bottom:1px solid #d6ced6}
+nav strong{font: bold 23px Georgia;margin-right:auto}
+a{color:inherit;text-underline-offset:5px}
+a:hover{color:#bd482a}
+header{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;padding:65px 0}
+small{font:bold 12px/1.6 monospace;letter-spacing:1.5px;text-transform:uppercase}
+h1,h2,h3{font:normal clamp(48px,8.5vw,110px)/.93 Georgia;letter-spacing:-.055em;margin:22px 0}
+em{color:#7044ab}
+p{max-width:54ch}
+header p{font-size:clamp(18px,1.6vw,22px);max-width:43ch}
+svg{width:100%;height:auto}
+.cta{display:inline-block;background:#301c40;color:white;padding:13px 23px;border-radius:30px;text-decoration:none;margin-top:8px;font-size:15px}
+.cta:hover{background:#7044ab;color:white}
+article{background:#2c193d;color:white;border-radius:24px;padding:clamp(21px,5vw,65px)}
+article small,article strong{color:#d8f592}
+h2{font-size:clamp(40px,6vw,78px);line-height:1.05}
+h3{font-size:clamp(29px,3vw,42px);line-height:1.1;letter-spacing:-.035em}
+.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:6%;align-items:center}
+figure{margin:0;padding:24px;background:#412951;border-radius:15px}
+figcaption{font-weight:bold;font-size:16px}
+button{color:white;background:transparent;border:1px solid #bca9ca;padding:8px 13px;border-radius:20px;cursor:pointer;margin:14px 0}
+button[aria-pressed=true]{background:#d8f592;color:#291936;border-color:#d8f592}
+.line{display:grid;grid-template-columns:29% 52% 19%;align-items:center;font-size:13px;min-height:32px}
+.line span{height:13px;background:#c4a4fd;justify-self:end}
+.line b{text-align:right;font-variant-numeric:tabular-nums}
+.note,details{font-size:14px;color:#e3d8e9}
+summary{cursor:pointer}
+details{border-top:1px solid #694f77;margin-top:35px;padding-top:20px}
+details p{max-width:85ch}
+section{padding:52px 0;border-bottom:1px solid #d6ced6}
+section p{max-width:64ch}
+@media(max-width:800px){header,.grid{grid-template-columns:1fr;gap:20px}header{padding:38px 0}svg{max-width:310px;justify-self:center}nav strong{width:100%}nav{justify-content:flex-start}h1{font-size:21vw}figure{padding:13px}.line{font-size:12px;grid-template-columns:32% 45% 23%}article{padding:20px}small{letter-spacing:.7px}}
+</style>
+</head>
+<body id="top">
+<!-- HTML contém o texto. Podes alterar a apresentação no parágrafo abaixo do nome. -->
+<nav><strong>FM.</strong><a href="#work">Case study</a><a href="#about">About</a><a href="https://www.linkedin.com/in/josefernandopmartins/">LinkedIn ↗</a></nav>
+<main>
+<header>
+<div><small>Strategy &amp; Analytics · Porto, Portugal</small>
+<h1>Fernando<br><em>Martins</em></h1>
+<p>I help leadership teams make sense of business data. I’m especially interested in what the numbers reveal about pay, opportunity and inclusion at work.</p>
+<a class="cta" href="#work">Explore my work ↓</a></div>
+<svg viewBox="0 0 430 415" aria-hidden="true">
+<defs><pattern id="lines" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 0V9" stroke="#291936" stroke-width="3"/></pattern></defs>
+<circle cx="226" cy="210" r="189" fill="#e6daf7"/>
+<path d="M28 369V247A80 80 0 0 1 188 247V369Z" fill="#7945bb"/>
+<path d="M134 369V170A80 80 0 0 1 294 170V369Z" fill="#301c40"/>
+<path d="M240 369V101A80 80 0 0 1 400 101V369Z" fill="url(#lines)"/>
+<circle cx="320" cy="101" r="62" fill="#ff754d"/>
+<path d="M17 369H412" stroke="#291936" stroke-width="2"/>
+<path d="M53 324Q232 310 320 101" fill="none" stroke="#d8f592" stroke-width="6"/>
+<g fill="#d8f592"><circle cx="53" cy="324" r="11"/><circle cx="207" cy="262" r="11"/><circle cx="320" cy="101" r="11"/></g>
+</svg>
+</header>
+<article id="work">
+<small>Featured case study &nbsp; / &nbsp; People analytics</small>
+<h2>GaYme Changing Business</h2>
+<div class="grid"><div>
+<h3>Can a global pay figure hide a local gap?</h3>
+<p>Our team analysed the 2022 Stack Overflow Developer Survey for a fictional tech employer. We compared median annual pay among respondents with 5–9 years of professional coding experience.</p>
+<p>Across all countries, LGBQ+ respondents reported <strong>9.1% higher median pay</strong> than heterosexual respondents. In each of the seven countries with at least 30 responses per group, the difference went the other way.</p>
+</div>
+<figure><figcaption>Median pay difference · 5–9 years</figcaption>
+<button aria-pressed="true" id="local">By country</button> <button aria-pressed="false" id="global">All countries</button>
+<div id="chart" aria-live="polite"></div>
+<p class="note">LGBQ+ relative to heterosexual respondents. The pooled figure includes countries with smaller samples.</p>
+</figure></div>
+<h3>Where to start a pay review</h3>
+<p>Compare pay within each market for similar roles and seniority levels. A voluntary survey can point to questions worth asking, but it cannot establish why these differences exist.</p>
+<details><summary>Methods, data source &amp; team credits</summary>
+<p>We used Python and pandas to filter 73,268 survey responses to 37,498 records. The chart uses 8,593 respondents in the selected experience band with annual pay in USD. The pooled medians were $75,384 (LGBQ+) and $69,102 (heterosexual). Each difference equals the ratio of the two medians minus one, expressed as a percentage.</p>
+<p>Source: Stack Overflow Annual Developer Survey 2022. TechOf AI Data Analyst group project, December 2026. Gonçalo Melo, Juliana Teixeira and José Fernando Martins.</p></details>
+</article>
+<section id="about" class="grid"><div><small>About me</small><h3>From executive support<br>to <em>business analysis.</em></h3></div>
+<div><p>At Sodexo, I work with the Strategy &amp; Growth team for Continental Europe on market research, commercial pipeline reviews and leadership presentations.</p>
+<p>My experience at Euronext Securities and BNP Paribas brought together executive support and inclusion initiatives. I’ve since combined postgraduate training in diversity, equity and inclusion with hands-on work in Excel, SQL, Python and Power BI.</p>
+<a class="cta" href="https://www.linkedin.com/in/josefernandopmartins/">Connect on LinkedIn ↗</a></div></section>
+</main><footer>Fernando Martins · Porto, Portugal<a href="#top">Back to top ↑</a></footer>
+<!-- JavaScript alterna entre os dados por país e o valor agregado. -->
+<script>
+const markets=[['India',-27.3],['France',-13.1],['Canada',-12.7],['UK',-10.4],['Brazil',-8.3],['Germany',-7.3],['USA',-3.6]];
+function draw(local){
+ document.querySelector('#local').setAttribute('aria-pressed',local);
+ document.querySelector('#global').setAttribute('aria-pressed',!local);
+ const rows=local?markets:[['All countries',9.1]];
+ document.querySelector('#chart').innerHTML=rows.map(([name,value])=>`<div class="line">${name}<span style="width:${Math.abs(value)/30*100}%;${local?'':'background:#d8f592;justify-self:start'}"></span><b>${value>0?'+':''}${value.toFixed(1)}%</b></div>`).join('');
+}
+document.querySelector('#global').onclick=()=>draw(false);
+document.querySelector('#local').onclick=()=>draw(true);
+draw(true);
+</script>
+</body></html>
