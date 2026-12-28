@@ -20,6 +20,27 @@ Each link opens a walkthrough on this page. Expand the technical examples to ins
 
 ## TechOf · GaYme Changing Business · Python + Power BI
 
+<details>
+<summary>Power BI report · 4 images</summary>
+
+![Executive overview](assets/overview.webp)
+
+The 3.51% pay gap covers all eligible salary records. The 9.1% comparison focuses on respondents with 5–9 years of experience.
+
+![Talent representation](assets/representation.webp)
+
+The benchmark is 7.49% across the classified sample. Country and role filters help compare each group with that baseline.
+
+![Pay equity](assets/pay-equity.webp)
+
+The country comparison uses seven eligible markets. The role chart uses a separate grouping, so its percentages answer a different question.
+
+![Career progression](assets/leadership.webp)
+
+Management representation was 11.5% for LGBQ+ respondents and 14.2% for heterosexual respondents, a gap of 2.7 percentage points.
+
+</details>
+
 A global median suggested higher pay for LGBQ+ developers. In each of seven eligible countries, the comparison went the other way for people with 5–9 years of experience.
 
 **Data** — Stack Overflow Developer Survey 2022 · 73,268 responses and a separate survey schema.
@@ -59,6 +80,19 @@ salary_gap_all = ((median_by_country_all["LGBQ+"] /median_by_country_all["Hetero
 <a id="nyc-taxi"></a>
 
 ## TechOf · NYC Taxi · Power BI
+
+<details>
+<summary>Power BI dashboards · 2 images</summary>
+
+![Vendor dashboard](assets/demand.webp)
+
+VeriFone accounts for 58.58% of trips with a known provider. Its share of all trips is 51.4% when unassigned trips are included.
+
+![Driver dashboard](assets/fares.webp)
+
+Sunday had the highest average charge per eligible trip. The hourly chart shows why that figure alone cannot identify the busiest shift.
+
+</details>
 
 The busiest hour was 3 pm. The highest average charge was around 4 am. The two dashboards answer different scheduling questions.
 
@@ -103,6 +137,15 @@ Recorded tips per mile
 
 ## TechOf · Global Superstore · Excel
 
+<details>
+<summary>Excel project summary · 1 image</summary>
+
+![KPI summary · Presentation slide](assets/scorecard.png)
+
+The team presentation shows sales, profit, cost and units after returns, alongside the six filters used in the Excel dashboard.
+
+</details>
+
 Order IDs repeat across markets. We built a two-field return match before comparing net sales, profit and volume.
 
 **Data** — Global Superstore · 51,290 order lines, 1,173 returns records and a regional representative lookup table · 2011–2014.
@@ -141,6 +184,23 @@ Original workbook formulas for the combined key, return flag, adjusted sales and
 <a id="titanic"></a>
 
 ## TechOf · Titanic · Python
+
+<details>
+<summary>Charts from the Python notebook · 3 images</summary>
+
+![Survival by sex](assets/survival.png)
+
+The bars show counts. Dividing by each group’s size gives survival rates of 74.2% for women and 18.9% for men.
+
+![Age distribution](assets/age.png)
+
+The spikes near ages 27 and 29 partly reflect the median values used to fill missing ages.
+
+![Correlation heatmap](assets/correlations.png)
+
+The weak linear correlation between age and survival (−0.07) led us to examine age bands separately.
+
+</details>
 
 First-class survival exceeded third-class survival by 38.8 percentage points. The analysis also shows why the treatment of missing ages matters.
 
@@ -190,6 +250,19 @@ age_survival = df.groupby('AgeGroup')['Survived'].mean() * 100
 <a id="adventureworks"></a>
 
 ## TechOf · AdventureWorks · SQL Server
+
+<details>
+<summary>SQL analysis in the team presentation · 2 images</summary>
+
+![Revenue and profit · Presentation slide](assets/monthly.png)
+
+April 2012 recorded a loss despite positive sales. Plotting both measures together makes that month easy to spot.
+
+![Seasonality · Presentation slide](assets/seasonality.png)
+
+With the yearly monthly average set to 100, June reached 146.7 in 2012 and 139.8 in 2013.
+
+</details>
 
 June sales were roughly 43% above the monthly baseline. We built the index using only complete years and checked whether higher sales also meant higher margins.
 

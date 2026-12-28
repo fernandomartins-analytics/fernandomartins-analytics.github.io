@@ -100,6 +100,22 @@ article h2{font-size:clamp(27px,3vw,38px);color:var(--ink)}
 .method pre{overflow:auto;background:#edf9f6;padding:15px;border-radius:12px;font-size:14px}
 .method .note{margin-top:15px}
 @media(max-width:680px){.method dl>div{display:block}.method dt{margin-bottom:6px}.method pre{font-size:12px}}
+</style><style>
+.exhibits{padding:26px 0;margin-top:24px;border-top:1px solid var(--rule)}
+.exhibits h2{margin-top:8px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:20px}
+.shots figure{padding:0;background:#fff;border:1px solid var(--rule);overflow:hidden}
+.shots img{display:block;width:100%;height:auto}
+.shots a{display:block;cursor:zoom-in;color:var(--blue)}
+.shots a:focus-visible{outline-offset:-4px}
+.shots figcaption{font-size:15px;padding:14px 18px;font-weight:400}
+.shots b{display:block;margin-bottom:5px}
+.shots span{display:block;padding:8px 18px;font-size:14px}
+dialog{background:white;border:0;border-radius:16px;padding:14px;width:min(95vw,1700px);max-width:95vw;max-height:95dvh;color:var(--ink)}
+dialog::backdrop{background:#10233dec}
+dialog img{max-height:72vh;width:100%;object-fit:contain;display:block}
+dialog div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+dialog button{margin:4px 0}dialog a{color:var(--blue);text-decoration:underline}
 </style></head>
 <body id="top">
 <!-- HTML contém o texto. Podes alterar a apresentação no parágrafo abaixo do nome. -->
@@ -140,7 +156,8 @@ GROUP BY m.SaleMonth
 ORDER BY m.SaleMonth;</code></pre></details>
 <h2>Where growth translated into profit</h2>
 <p>From 2012 to 2013, revenue rose from €33.5 million to €43.6 million. Gross margin increased from 2.8% to 7.7%. We also compared profitability by discount, product category and customer. Sales with a 10% discount had a combined margin of −15.5%.</p>
-<div class="method"><h2>Tools &amp; workflow</h2><p><strong>Data</strong> · AdventureWorks 2022 sample database · May 2011 to June 2014 · 31,465 orders and 274,914 units.</p><p><strong>Deliverables</strong> · T-SQL queries, monthly and annual KPI tables, seasonal indices and a team presentation on pricing and inventory.</p><dl><div><dt>T-SQL · Exploration and validation</dt><dd>We sampled SalesOrderHeader, SalesOrderDetail, Product and ProductCostHistory with SELECT TOP. MIN and MAX established the order-date range. SUM with CASE WHEN flagged non-positive quantities, negative revenue and discount rates outside 0–100%.</dd></div><div><dt>JOIN, LEFT JOIN &amp; CASE</dt><dd>We joined order headers to lines and products. For the overall KPIs we matched historical costs to the sale date and used the product’s standard cost if history was unavailable. Gross profit was line revenue less unit cost times quantity.</dd></div><div><dt>CTEs · Seasonality</dt><dd>We aggregated sales lines and order headers independently by year and month. We joined those monthly results, computed the mean month for each complete year, divided each month by that baseline and averaged the resulting indices by calendar month.</dd></div><div><dt>GROUP BY &amp; COUNT DISTINCT</dt><dd>We grouped by product, customer and discount level. Counting distinct order IDs kept multi-line orders from inflating the totals. TOP and ORDER BY ranked customers and products by revenue for further review.</dd></div><div><dt>NULLIF &amp; ROUND</dt><dd>We protected the margin calculation against zero revenue with NULLIF. We rounded the results for presentation and compared revenue rankings with margin percentages before recommending changes to discounts.</dd></div></dl><details><summary>Inspect the SQL Server calculations</summary><p class="note">Original team query for the discount breakdown. This query uses the product table’s standard cost, while the overall KPI calculation also consults cost history.</p><pre tabindex="0"><code>SELECT
+<div class="exhibits"><small>Project gallery</small><h2>SQL analysis in the team presentation</h2><p class="note">Select an image to enlarge it.</p><div class="shots"><figure><a href="assets/monthly.png"><img loading="lazy" src="assets/monthly.png" alt="Revenue and profit · Presentation slide"><span>Enlarge ↗</span></a><figcaption><b>Revenue and profit · Presentation slide</b>April 2012 recorded a loss despite positive sales. Plotting both measures together makes that month easy to spot.</figcaption></figure>
+<figure><a href="assets/seasonality.png"><img loading="lazy" src="assets/seasonality.png" alt="Seasonality · Presentation slide"><span>Enlarge ↗</span></a><figcaption><b>Seasonality · Presentation slide</b>With the yearly monthly average set to 100, June reached 146.7 in 2012 and 139.8 in 2013.</figcaption></figure></div></div><div class="method"><h2>Tools &amp; workflow</h2><p><strong>Data</strong> · AdventureWorks 2022 sample database · May 2011 to June 2014 · 31,465 orders and 274,914 units.</p><p><strong>Deliverables</strong> · T-SQL queries, monthly and annual KPI tables, seasonal indices and a team presentation on pricing and inventory.</p><dl><div><dt>T-SQL · Exploration and validation</dt><dd>We sampled SalesOrderHeader, SalesOrderDetail, Product and ProductCostHistory with SELECT TOP. MIN and MAX established the order-date range. SUM with CASE WHEN flagged non-positive quantities, negative revenue and discount rates outside 0–100%.</dd></div><div><dt>JOIN, LEFT JOIN &amp; CASE</dt><dd>We joined order headers to lines and products. For the overall KPIs we matched historical costs to the sale date and used the product’s standard cost if history was unavailable. Gross profit was line revenue less unit cost times quantity.</dd></div><div><dt>CTEs · Seasonality</dt><dd>We aggregated sales lines and order headers independently by year and month. We joined those monthly results, computed the mean month for each complete year, divided each month by that baseline and averaged the resulting indices by calendar month.</dd></div><div><dt>GROUP BY &amp; COUNT DISTINCT</dt><dd>We grouped by product, customer and discount level. Counting distinct order IDs kept multi-line orders from inflating the totals. TOP and ORDER BY ranked customers and products by revenue for further review.</dd></div><div><dt>NULLIF &amp; ROUND</dt><dd>We protected the margin calculation against zero revenue with NULLIF. We rounded the results for presentation and compared revenue rankings with margin percentages before recommending changes to discounts.</dd></div></dl><details><summary>Inspect the SQL Server calculations</summary><p class="note">Original team query for the discount breakdown. This query uses the product table’s standard cost, while the overall KPI calculation also consults cost history.</p><pre tabindex="0"><code>SELECT
   sod.UnitPriceDiscount AS Desconto,
   COUNT(*) AS NumeroVendas,
   ROUND(SUM(sod.LineTotal)/1000000.0,2) AS Receita_Milhoes,
@@ -154,4 +171,22 @@ JOIN Production.Product p
 GROUP BY sod.UnitPriceDiscount
 ORDER BY Desconto;</code></pre></details></div><div class="deep"><small>SQL Server · Profitability analysis</small><h2>What did a discount cost the business?</h2><p>We grouped sales lines by discount and compared total revenue with total standard cost. To measure the margin of each group, we divided the group’s total gross profit by its total revenue. This gives larger sales their appropriate weight.</p><table><caption>Selected discount levels from the team analysis</caption><tr><th scope="col">Discount</th><th scope="col">Sales lines</th><th scope="col">Margin</th></tr><tr><td>0%</td><td>118,035</td><td>10.79%</td></tr><tr><td>2%</td><td>1,310</td><td>−4.3%</td></tr><tr><td>5%</td><td>606</td><td>−11.1%</td></tr><tr><td>10%</td><td>178</td><td>−15.5%</td></tr><tr><td>15%</td><td>590</td><td>−61.0%</td></tr><tr><td>20%</td><td>231</td><td>−94.3%</td></tr></table><p>The mix of products changes across discount levels. The negative margins flag transactions for review, but they do not establish that the discount alone caused the loss.</p><h2>How we avoided double-counting orders</h2><p>SalesOrderHeader contains one row per order. SalesOrderDetail can contain several lines for that order. We used separate monthly CTEs to count orders from the header and aggregate line revenue and cost from the detail table. Only then did we join the totals by year and month.</p><p class="insight">For example, one order with three products contributes three lines of revenue but only one order. Counting rows after the join would triple the order count in that example.</p><h2>How we would prioritise the review</h2><p>Bikes generated the most revenue, while accessories had the highest percentage margin. We would begin with discounted products that combine high volume and negative margins, then test whether accessory bundles improve gross profit per order. A ranking of customers by gross profit would complement the existing top-ten revenue ranking.</p></div><h2>What we recommended</h2>
 <p>Prepare inventory ahead of June and monitor July and September, which also exceeded their yearly averages in both years. Review discounts against product costs and customer margins before expanding promotions. Two full years offer a planning signal, and more data would help confirm whether it persists.</p>
-<p class="note">TechOf · SQL final project · Group 4 · José Fernando Martins, Daniela and Júlia. Figures follow the currency convention in our group presentation.</p></article><div class="end"><a href="index.html#work">← All projects</a><a href="gayme-changing.html">GaYme Changing Business →</a></div></main><footer>Fernando Martins · Porto, Portugal<a href="#top">Back to top ↑</a></footer></body></html>
+<p class="note">TechOf · SQL final project · Group 4 · José Fernando Martins, Daniela and Júlia. Figures follow the currency convention in our group presentation.</p></article><div class="end"><a href="index.html#work">← All projects</a><a href="gayme-changing.html">GaYme Changing Business →</a></div></main><footer>Fernando Martins · Porto, Portugal<a href="#top">Back to top ↑</a></footer><dialog id="viewer" aria-labelledby="visualName"><div><b id="visualName"></b><button type="button" id="dismiss">Close ×</button></div><img alt=""><a target="_blank" rel="noopener">Open full-size image ↗</a></dialog>
+<script>
+(()=>{
+ const modal=document.getElementById('viewer');
+ if(!modal.showModal)return;
+ document.querySelectorAll('.shots a').forEach(link=>link.addEventListener('click',event=>{
+ if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ const img=modal.querySelector('img');
+ img.src=link.href;
+ img.alt=link.querySelector('img').alt;
+ modal.querySelector('a').href=link.href;
+ document.getElementById('visualName').textContent=link.closest('figure').querySelector('b').textContent;
+ modal.showModal();
+ }));
+ document.getElementById('dismiss').onclick=()=>modal.close();
+ modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+})();
+</script></body></html>
