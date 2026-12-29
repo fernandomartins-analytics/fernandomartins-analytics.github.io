@@ -107,6 +107,19 @@ header .hero-tagline{font-size:clamp(17px,2vw,21px);font-weight:700;color:var(--
 #work .project-techniques li{font-size:13px;font-weight:700;color:var(--teal);background:#edf9f6;border:1px solid var(--rule);padding:4px 10px;border-radius:20px;line-height:1.4}
 #work .project-finding{font-size:15px;line-height:1.55;border-top:1px solid var(--rule);padding-top:14px}
 #work .project-finding strong{color:var(--ink)}
+
+/* Education & professional development */
+#education .education-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#education .education-card{display:flex;flex-direction:column;align-items:flex-start;background:white;border:1px solid var(--rule);border-radius:20px;padding:26px}
+#education .education-card:before{content:'';height:7px;width:62px;background:var(--edu-tone);border-radius:8px;margin-bottom:20px;flex-shrink:0}
+#education .education-card small{color:var(--teal);font-size:12px}
+#education .education-card h3{margin:12px 0;font-size:clamp(23px,2.7vw,32px)}
+#education .education-result{font-size:13px;font-weight:700;color:var(--teal);padding:4px 10px;background:#edf9f6;border-radius:20px;border:1px solid var(--rule)}
+#education .education-card p{max-width:none;margin:16px 0 0}
+#education .education-focus{font-size:15px;line-height:1.55;border-top:1px solid var(--rule);padding-top:14px;width:100%}
+#education .education-link{display:block;color:var(--blue);font-weight:700;margin-top:18px;font-size:15px}
+@media(max-width:740px){#education .education-cards{grid-template-columns:1fr}#education .education-card{padding:20px}}
+@media print{#education .education-card{padding:10px;break-inside:avoid}#education .education-card:before{display:none}#education .education-link{display:none}}
 </style></head>
 <body id="top">
 <!-- HTML contém o texto. Podes alterar a apresentação no parágrafo abaixo do nome. -->
@@ -180,11 +193,39 @@ header .hero-tagline{font-size:clamp(17px,2vw,21px);font-weight:700;color:var(--
 <a class="card" style="--tone:#16bea9" href="titanic.html"><small>TechOf · Python</small><h3>Titanic</h3><p>Exploratory analysis of 891 passenger records, addressing missing data and comparing survival by class, sex and age while investigating correlations and statistical limitations.</p><ul class="project-techniques" aria-label="Techniques used"><li>Jupyter Notebook</li><li>pandas</li><li>Data imputation</li><li>Seaborn &amp; Matplotlib</li></ul><p class="project-finding"><strong>Key finding:</strong> First-class survival exceeded third-class survival by 38.8 percentage points.</p><b>View case study →</b></a>
 <a class="card" style="--tone:#204dc1" href="adventureworks.html"><small>TechOf · SQL Server</small><h3>AdventureWorks</h3><p>Relational analysis of 31,465 orders, examining revenue, standard costs, gross margin, discounts and seasonal demand to inform pricing and inventory planning.</p><ul class="project-techniques" aria-label="Techniques used"><li>T-SQL</li><li>JOINs &amp; CTEs</li><li>GROUP BY</li><li>Seasonal indices</li></ul><p class="project-finding"><strong>Key finding:</strong> June revenue was roughly 43% above the monthly baseline across the two complete years.</p><b>View case study →</b></a>
 </div></section>
-<section id="education"><small>Academic background</small><h2>Education &amp; training</h2>
-<p><strong>AI Data Analyst Programme</strong> · TechOf, 2026</p>
-<p><strong>Postgraduate Degree in Diversity, Equity &amp; Inclusion</strong> · ISCAP, 2026 · 18/20</p>
-<p><strong>Master’s in Intercultural Studies for Business</strong> · ISCAP, 2025 · 16/20</p>
-<p><strong>Bachelor’s in Cultural Studies</strong> · University of Minho, 2021 · 17/20 · Excellence Scholarship</p></section>
+<section id="education"><small>Academic background</small><h2>Education &amp; professional development</h2>
+<div class="education-cards">
+<div class="education-card" style="--edu-tone:#204dc1">
+<small>TechOf · May – Dec 2026</small>
+<h3>AI Data Analyst Programme</h3>
+<span class="education-result">250 hours</span>
+<p>Applied training in data preparation, exploratory analysis, business reporting and data visualisation using real-world case studies and practical projects.</p>
+<p class="education-focus"><strong>Technical focus:</strong> Excel, Power BI, SQL Server, Python, data storytelling and AI-assisted analysis.</p>
+<a class="education-link" href="#work">Explore the analytics projects →</a>
+</div>
+<div class="education-card" style="--edu-tone:#ff713e">
+<small>ISCAP / P.PORTO · 2026</small>
+<h3>Postgraduate Diploma in Diversity, Equity &amp; Inclusion</h3>
+<span class="education-result">Final grade: 18/20</span>
+<p>Specialised studies in organisational culture, inclusive leadership, intersectionality and the integration of DEI principles into workplace policies and processes.</p>
+<p class="education-focus"><strong>Focus:</strong> Workplace inclusion, organisational change and employee belonging.</p>
+</div>
+<div class="education-card" style="--edu-tone:#f5b22d">
+<small>ISCAP / P.PORTO · 2025</small>
+<h3>Master’s in Intercultural Studies for Business</h3>
+<span class="education-result">Final grade: 16/20</span>
+<p>Intercultural and organisational studies connecting business, communication and diversity in international work environments.</p>
+<p class="education-focus"><strong>Dissertation:</strong> “Queering the Corporate World: The Case of BNP Paribas Portugal” — 17/20. Research on LGBTQIA+ workplace inclusion and corporate culture.</p>
+</div>
+<div class="education-card" style="--edu-tone:#16bea9">
+<small>University of Minho · 2021</small>
+<h3>Bachelor’s in Cultural Studies</h3>
+<span class="education-result">Final grade: 17/20</span>
+<p>Multidisciplinary studies in culture, society and communication, developing research, critical thinking and the ability to understand different perspectives.</p>
+<p class="education-focus"><strong>Academic distinction:</strong> Academic Excellence Scholarship (2020/21).</p>
+</div>
+</div>
+</section>
 <section class="grid" id="leadership"><div><small>Community</small><h2>Leadership &amp; <em>inclusion</em></h2></div><div>
 <p><strong>D&amp;I Champion · Euronext Securities</strong><br>I coordinated inclusion communications across countries and contributed to Ring the Bell for LGBTQIA+ Equality.</p>
 <p><strong>Pride Commission · BNP Paribas</strong><br>I represented the Porto office and helped organise employee events and monitor spending.</p>
