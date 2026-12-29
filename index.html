@@ -120,6 +120,23 @@ header .hero-tagline{font-size:clamp(17px,2vw,21px);font-weight:700;color:var(--
 #education .education-link{display:block;color:var(--blue);font-weight:700;margin-top:18px;font-size:15px}
 @media(max-width:740px){#education .education-cards{grid-template-columns:1fr}#education .education-card{padding:20px}}
 @media print{#education .education-card{padding:10px;break-inside:avoid}#education .education-card:before{display:none}#education .education-link{display:none}}
+
+/* Leadership & inclusion */
+#leadership{align-items:start;row-gap:20px}
+#leadership>div:first-child{grid-column:1/-1}
+#leadership>div:first-child p{max-width:76ch}
+#leadership .inclusion-entries{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#leadership .inclusion-entry{background:white;border:1px solid var(--rule);border-left:5px solid var(--inclusion-tone);padding:22px;border-radius:16px}
+#leadership .inclusion-entry small{color:var(--teal);font-size:12px}
+#leadership .inclusion-entry h3{margin:8px 0 13px;font-size:clamp(23px,2.7vw,30px)}
+#leadership .inclusion-entry p{margin:0 0 12px}
+#leadership .inclusion-entry ul{padding-left:20px;margin:0}
+#leadership .inclusion-entry li+li{margin-top:8px}
+#leadership .inclusion-entry li em{font-style:italic;color:inherit}
+#leadership .inclusion-links{display:flex;flex-wrap:wrap;gap:8px 19px}
+#leadership .inclusion-links a{color:var(--blue);font-weight:700;font-size:15px}
+@media(max-width:740px){#leadership .inclusion-entries{grid-template-columns:1fr}#leadership .inclusion-entry{padding:18px}}
+@media print{#leadership .inclusion-entry{padding:8px;break-inside:avoid}#leadership .inclusion-links{display:none}}
 </style></head>
 <body id="top">
 <!-- HTML contém o texto. Podes alterar a apresentação no parágrafo abaixo do nome. -->
@@ -226,10 +243,43 @@ header .hero-tagline{font-size:clamp(17px,2vw,21px);font-weight:700;color:var(--
 </div>
 </div>
 </section>
-<section class="grid" id="leadership"><div><small>Community</small><h2>Leadership &amp; <em>inclusion</em></h2></div><div>
-<p><strong>D&amp;I Champion · Euronext Securities</strong><br>I coordinated inclusion communications across countries and contributed to Ring the Bell for LGBTQIA+ Equality.</p>
-<p><strong>Pride Commission · BNP Paribas</strong><br>I represented the Porto office and helped organise employee events and monitor spending.</p>
-<p><strong>Student Association President · University of Minho</strong><br>I represented students and coordinated association activities in 2020–2021.</p></div></section>
+<section class="grid" id="leadership"><div><small>Community</small><h2>Leadership &amp; <em>inclusion</em></h2>
+<p>My approach to inclusion combines employee engagement, cross-cultural collaboration, community leadership and evidence-based research.</p>
+</div><div class="inclusion-entries">
+<div class="inclusion-entry" style="--inclusion-tone:#204dc1">
+<small>Euronext Securities · Jan 2025 – Jul 2026</small>
+<h3>D&amp;I Champion</h3>
+<p>Contributed to cross-market inclusion initiatives alongside my executive role, collaborating with colleagues across Portugal, Italy, Norway and Denmark.</p>
+<ul>
+<li>Moderated the Porto panel <em>“Together for a Workplace Free from Discrimination”</em>, part of the global Ring the Bell for LGBTIQ+ Equality initiative in 2026.</li>
+<li>Developed IDAHOBIT 2025 internal communications in Portugal under the theme <em>“Building Inclusive Markets Together”</em>.</li>
+<li>Supported employee engagement, allyship and LGBTQIA+ inclusion initiatives across markets.</li>
+</ul>
+</div>
+<div class="inclusion-entry" style="--inclusion-tone:#ff713e">
+<small>BNP Paribas · Mar 2022 – Nov 2024</small>
+<h3>Pride Commission Member</h3>
+<p>Represented the Porto office in an international employee inclusion network.</p>
+<ul>
+<li>Collaborated with colleagues across locations on LGBTQIA+ awareness and employee engagement.</li>
+<li>Supported internal communications, inclusion events, stakeholder coordination and budget follow-up.</li>
+</ul>
+</div>
+<div class="inclusion-entry" style="--inclusion-tone:#f5b22d">
+<small>University of Minho · 2019 – 2021</small>
+<h3>Student Association President &amp; Peer Tutor</h3>
+<p>Served as President of the Cultural Studies Student Association (2020–2021) and as a peer tutor (2019–2021).</p>
+<ul>
+<li>Led student representation and coordinated association activities, developing collaborative leadership and community engagement.</li>
+<li>Supported fellow students through peer tutoring and knowledge sharing.</li>
+</ul>
+</div>
+<div class="inclusion-entry inclusion-research" style="--inclusion-tone:#16bea9">
+<h3>Connecting inclusion and evidence</h3>
+<p>My academic research explored LGBTQIA+ workplace inclusion, while my analytics capstone investigated representation, compensation and management access in technology.</p>
+<div class="inclusion-links"><a href="#education">Academic research →</a><a href="gayme-changing.html">People analytics case study →</a></div>
+</div>
+</div></section>
 <section id="skills"><small>Methods &amp; tools</small><h2>Skills</h2>
 <p><strong>Business analysis</strong> · Market research, KPI reporting, process improvement and executive presentations.</p>
 <p><strong>Data analysis</strong> · Excel pivot tables, Power BI dashboards, SQL joins, CTEs and aggregation and data preparation with Python and pandas.</p>
