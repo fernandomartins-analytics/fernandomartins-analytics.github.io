@@ -137,6 +137,18 @@ header .hero-tagline{font-size:clamp(17px,2vw,21px);font-weight:700;color:var(--
 #leadership .inclusion-links a{color:var(--blue);font-weight:700;font-size:15px}
 @media(max-width:740px){#leadership .inclusion-entries{grid-template-columns:1fr}#leadership .inclusion-entry{padding:18px}}
 @media print{#leadership .inclusion-entry{padding:8px;break-inside:avoid}#leadership .inclusion-links{display:none}}
+
+/* Skills — organised by capability */
+#skills .skill-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#skills .skill-category{background:white;border:1px solid var(--rule);border-radius:20px;padding:26px;display:flex;flex-direction:column}
+#skills .skill-category:before{content:'';display:block;height:7px;width:62px;background:var(--skill-tone);border-radius:8px;margin-bottom:20px}
+#skills .skill-category h3{margin:0 0 16px;font-size:clamp(23px,2.7vw,31px)}
+#skills .skill-category ul{padding-left:20px;margin:0;font-size:16px}
+#skills .skill-category li+li{margin-top:9px}
+#skills .skill-category li::marker{color:var(--teal)}
+#skills .skill-link{color:var(--blue);font-size:15px;font-weight:700;margin-top:auto;padding-top:18px;align-self:flex-start}
+@media(max-width:740px){#skills .skill-categories{grid-template-columns:1fr}#skills .skill-category{padding:20px}}
+@media print{#skills .skill-category{padding:10px;break-inside:avoid}#skills .skill-category:before,#skills .skill-link{display:none}#skills .skill-category ul{font-size:11pt}}
 </style></head>
 <body id="top">
 <!-- HTML contém o texto. Podes alterar a apresentação no parágrafo abaixo do nome. -->
@@ -281,10 +293,63 @@ header .hero-tagline{font-size:clamp(17px,2vw,21px);font-weight:700;color:var(--
 </div>
 </div></section>
 <section id="skills"><small>Methods &amp; tools</small><h2>Skills</h2>
-<p><strong>Business analysis</strong> · Market research, KPI reporting, process improvement and executive presentations.</p>
-<p><strong>Data analysis</strong> · Excel pivot tables, Power BI dashboards, SQL joins, CTEs and aggregation and data preparation with Python and pandas.</p>
-<p><strong>Project coordination</strong> · Cross-functional reviews, action tracking and internal communications using Microsoft 365 and SharePoint.</p>
-<p><strong>Languages</strong> · Native Portuguese, fluent English and basic French.</p></section>
+<div class="skill-categories">
+<div class="skill-category" style="--skill-tone:#204dc1">
+<h3>Data Analytics &amp; Business Intelligence</h3>
+<ul>
+<li><strong>Excel:</strong> PivotTables, lookup and conditional formulas, data validation, KPI scorecards and dashboards.</li>
+<li><strong>Power BI:</strong> Data preparation, KPI calculations, interactive reporting and visualisation.</li>
+<li><strong>SQL Server / T-SQL (foundational):</strong> JOINs, CTEs, aggregations and relational analysis.</li>
+<li><strong>Python (foundational):</strong> Jupyter Notebook, pandas, exploratory analysis, missing-data treatment, Matplotlib and Seaborn.</li>
+</ul>
+<a class="skill-link" href="#work">See applied analytics projects →</a>
+</div>
+<div class="skill-category" style="--skill-tone:#ff713e">
+<h3>Strategy &amp; Business Analysis</h3>
+<ul>
+<li>Market research, competitive benchmarking and commercial intelligence.</li>
+<li>Financial and operational KPI analysis, performance reporting and business recommendations.</li>
+<li>Commercial pipeline governance, leadership briefings and executive decision support.</li>
+<li>Process analysis and workflow improvement.</li>
+</ul>
+</div>
+<div class="skill-category" style="--skill-tone:#f5b22d">
+<h3>Project Management &amp; PMO</h3>
+<ul>
+<li>Cross-functional project coordination, stakeholder alignment and governance routines.</li>
+<li>Planning, action tracking, decision follow-up and deliverable coordination.</li>
+<li>Budget follow-up, reporting templates and process documentation.</li>
+<li>International collaboration across teams and markets.</li>
+</ul>
+</div>
+<div class="skill-category" style="--skill-tone:#16bea9">
+<h3>Diversity, Equity &amp; Inclusion</h3>
+<ul>
+<li>Employee engagement, LGBTQIA+ inclusion, allyship and organisational culture.</li>
+<li>Inclusive communications, event coordination, panel moderation and community leadership.</li>
+<li>Academic research, intercultural awareness and people analytics foundations.</li>
+</ul>
+<a class="skill-link" href="#leadership">See inclusion experience →</a>
+</div>
+<div class="skill-category" style="--skill-tone:#204dc1">
+<h3>Digital Tools &amp; Artificial Intelligence</h3>
+<ul>
+<li><strong>Collaboration and reporting:</strong> Microsoft 365, PowerPoint, Teams, Outlook and SharePoint.</li>
+<li><strong>Business platforms:</strong> SAP, CRM, Concur, Rydoo and Egencia.</li>
+<li><strong>Generative AI:</strong> AI-assisted research, reporting, structured workflows and productivity.</li>
+</ul>
+</div>
+<div class="skill-category" style="--skill-tone:#ff713e">
+<h3>Languages &amp; Communication</h3>
+<ul>
+<li><strong>Portuguese:</strong> Native.</li>
+<li><strong>English:</strong> Fluent.</li>
+<li><strong>French:</strong> Basic.</li>
+<li>Executive presentations, data storytelling, facilitation, training and cross-cultural communication.</li>
+</ul>
+</div>
+</div>
+</section>
 <section id="contact"><small>Porto, Portugal</small><h2>Get in touch</h2>
 <a class="cta" href="https://www.linkedin.com/in/josefernandopmartins/">Connect on LinkedIn ↗</a>
 <button id="print" type="button">Print or save profile as PDF</button></section>
