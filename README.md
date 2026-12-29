@@ -2,7 +2,7 @@
 
 I work in strategy and growth in Porto, Portugal. These five TechOf projects show how I approach business questions, check data quality and explain the consequences of analytical choices.
 
-[LinkedIn](https://www.linkedin.com/in/josefernandopmartins/) · [Portfolio source](index.html)
+[**View the live portfolio →**](https://fernandomartins-analytics.github.io/) · [LinkedIn](https://www.linkedin.com/in/josefernandopmartins/) · [Portfolio source](index.html)
 
 ## Selected projects
 
