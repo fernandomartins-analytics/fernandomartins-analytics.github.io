@@ -85,6 +85,19 @@ header .hero-tagline{font-size:clamp(17px,2vw,21px);font-weight:700;color:var(--
 .hero-actions .secondary{background:transparent;color:var(--teal);border:1px solid var(--teal)}
 .hero-actions .secondary:hover{background:var(--teal);color:white}
 @media(max-width:740px){.hero-actions{gap:9px}.hero-actions a{font-size:14px;padding:12px 15px}}
+
+/* Beyond the Data — About Me */
+#about{row-gap:32px}
+#about .beyond-data{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:24px}
+#about .beyond-data h3{color:var(--blue);margin:0 0 12px}
+#about .beyond-data>p{max-width:70ch;margin:0 0 22px}
+#about .beyond-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#about .beyond-card{background:white;border:1px solid var(--rule);border-radius:20px;padding:26px}
+#about .beyond-card:before{content:'';display:block;height:7px;width:62px;background:var(--accent);border-radius:8px;margin-bottom:20px}
+#about .beyond-card h4{font-size:clamp(21px,2.4vw,27px);line-height:1.15;letter-spacing:-.03em;color:var(--ink);margin:0 0 14px}
+#about .beyond-card p{margin:0}
+@media(max-width:740px){#about .beyond-cards{grid-template-columns:1fr}#about .beyond-card{padding:20px}}
+@media print{#about .beyond-data{padding-top:10px}#about .beyond-card{padding:10px;break-inside:avoid}#about .beyond-card:before{display:none}}
 </style></head>
 <body id="top">
 <!-- HTML contém o texto. Podes alterar a apresentação no parágrafo abaixo do nome. -->
@@ -104,7 +117,22 @@ header .hero-tagline{font-size:clamp(17px,2vw,21px);font-weight:700;color:var(--
 <p>Today, as part of Sodexo’s Strategy &amp; Growth team for Continental Europe, I support market research, commercial pipeline reviews and strategic initiatives across a region of 18 countries. I bring together experience in stakeholder management and project coordination with analytical skills developed through the AI Data Analyst programme at TechOf.</p>
 <p>My commitment to diversity, equity and inclusion has shaped both my education and my professional experience. Alongside my master’s in Intercultural Studies for Business and postgraduate studies in DEI, I have contributed to inclusion initiatives as a D&amp;I Champion at Euronext Securities and a member of the Pride Commission at BNP Paribas.</p>
 <p>I want to keep growing at the intersection of strategy, business analytics and people, helping organisations use evidence to improve performance and build cultures where people feel valued, represented and able to thrive.</p>
-</div></section>
+</div>
+<div class="beyond-data" id="beyond-the-data">
+<h3>Beyond the <em>Data</em></h3>
+<p>I believe that meaningful insights begin with curiosity, empathy and an understanding of people.</p>
+<div class="beyond-cards">
+<div class="beyond-card" style="--accent:#ff713e">
+<h4>Published Author</h4>
+<p>My experience as a published author reflects my passion for storytelling, creativity and communicating ideas with clarity and purpose.</p>
+</div>
+<div class="beyond-card" style="--accent:#f5b22d">
+<h4>Community &amp; Association Leadership</h4>
+<p>My background in association leadership has shaped my approach to collaboration, stakeholder engagement, community building and inclusive leadership.</p>
+</div>
+</div>
+</div>
+</section>
 <section id="experience"><small>Career timeline</small><h2>Professional experience</h2>
 <details open><summary><small>2026 – Present</small> Sodexo · Strategy &amp; Growth Analyst &amp; Personal Assistant</summary><p>I research markets, coordinate commercial pipeline reviews and prepare presentations for leaders across Continental Europe. I also support the regional Strategy &amp; Growth Director.</p></details>
 <details><summary><small>2026</small> HBK · Project &amp; Executive Assistant</summary><p>During a two-month role, I combined executive support with project coordination.</p></details>
