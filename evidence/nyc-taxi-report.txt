@@ -1,0 +1,16 @@
+Power BI visual references by report page. Names only, not DAX definitions.
+Vendor
+  DailyAverage
+  HoraInicio
+  Nome do Dia
+  TipoVeiculo
+  VendorID
+  Vendor_Desc
+  tpep_pickup_datetime
+Employee
+  Average
+  Final_Revenue
+  HoraInicio
+  Nome do Dia
+  Soma de TotalTips dividido por Soma de TotalMiles 3
+  TipoVeiculo

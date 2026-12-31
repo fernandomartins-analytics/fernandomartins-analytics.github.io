@@ -1,0 +1,36 @@
+WITH MonthlySales AS (
+  SELECT YEAR(h.OrderDate) AS SaleYear,
+         MONTH(h.OrderDate) AS SaleMonth,
+         SUM(d.LineTotal) AS Revenue
+  FROM Sales.SalesOrderHeader AS h
+  JOIN Sales.SalesOrderDetail AS d
+    ON d.SalesOrderID = h.SalesOrderID
+  WHERE h.OrderDate >= '20120101'
+    AND h.OrderDate < '20140101'
+  GROUP BY YEAR(h.OrderDate), MONTH(h.OrderDate)
+), AnnualMeans AS (
+  SELECT SaleYear, AVG(Revenue) AS MonthlyMean
+  FROM MonthlySales
+  GROUP BY SaleYear
+)
+SELECT m.SaleMonth,
+       AVG(100.0 * m.Revenue /
+           NULLIF(a.MonthlyMean, 0)) AS SeasonalIndex
+FROM MonthlySales AS m
+JOIN AnnualMeans AS a ON a.SaleYear = m.SaleYear
+GROUP BY m.SaleMonth
+ORDER BY m.SaleMonth;
+
+SELECT
+  sod.UnitPriceDiscount AS Desconto,
+  COUNT(*) AS NumeroVendas,
+  ROUND(SUM(sod.LineTotal)/1000000.0,2) AS Receita_Milhoes,
+  ROUND(SUM(p.StandardCost * sod.OrderQty)/1000000.0,2) AS Custo_Milhoes,
+  ROUND(SUM(sod.LineTotal - (p.StandardCost * sod.OrderQty))/1000000.0,2) AS Margem_Milhoes,
+  ROUND((SUM(sod.LineTotal - (p.StandardCost * sod.OrderQty))/ SUM(sod.LineTotal)) * 100,2) AS
+MargemPercentual
+FROM Sales.SalesOrderDetail sod
+JOIN Production.Product p
+  ON sod.ProductID = p.ProductID
+GROUP BY sod.UnitPriceDiscount
+ORDER BY Desconto;

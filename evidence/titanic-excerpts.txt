@@ -1,0 +1,14 @@
+def age_group(age):
+    if age <= 12:
+        return 'Children'
+    elif age <= 17:
+        return 'Teenagers'
+    elif age < 60:
+        return 'Adults'
+    else:
+        return 'Seniors'
+
+gender_survival = df.groupby('Sex')['Survived'].mean() * 100
+class_survival = df.groupby('Pclass')['Survived'].mean() * 100
+df['AgeGroup'] = df['Age'].apply(age_group)
+age_survival = df.groupby('AgeGroup')['Survived'].mean() * 100

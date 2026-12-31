@@ -1,0 +1,28 @@
+-- Portfolio extension. Add each measure separately. Format ratios as percentages.
+-- Pay: one row per ResponseId from gayme_changing_cleaned.csv.
+Valid respondents = CALCULATE(DISTINCTCOUNT(Pay[ResponseId]), Pay[ConvertedCompYearly] > 0)
+
+Eligible gap =
+VAR L = CALCULATE([Valid respondents], Pay[Sexuality_Group] = "LGBQ+")
+VAR H = CALCULATE([Valid respondents], Pay[Sexuality_Group] = "Heterosexual")
+VAR ML = CALCULATE(MEDIAN(Pay[ConvertedCompYearly]), Pay[Sexuality_Group] = "LGBQ+", Pay[ConvertedCompYearly] > 0)
+VAR MH = CALCULATE(MEDIAN(Pay[ConvertedCompYearly]), Pay[Sexuality_Group] = "Heterosexual", Pay[ConvertedCompYearly] > 0)
+RETURN IF(L >= 30 && H >= 30, DIVIDE(ML-MH,MH))
+
+-- Apply Experience_YearsGroup = 5-9 and clear the group slicer.
+Seven market gap =
+VAR Markets = FILTER(VALUES(Pay[Country]),NOT ISBLANK([Eligible gap]))
+RETURN CALCULATE([Eligible gap],KEEPFILTERS(Markets))
+
+-- Trips: one row per pickup inside the study period, from Trips.pq.
+Daily pickups = DIVIDE(COUNTROWS(Trips),61)
+
+Eligible trips = CALCULATE(COUNTROWS(Trips),Trips[Valid]=TRUE())
+
+Occupied hours = DIVIDE(CALCULATE(SUM(Trips[Minutes]),Trips[Valid]=TRUE()),60)
+
+Trip charges = CALCULATE(SUM(Trips[total_amount]),Trips[Valid]=TRUE())
+
+Charges per occupied hour = DIVIDE([Trip charges],[Occupied hours])
+
+Mean trip charge = DIVIDE([Trip charges],[Eligible trips])

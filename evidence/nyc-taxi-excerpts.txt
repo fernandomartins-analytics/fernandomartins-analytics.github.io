@@ -1,0 +1,8 @@
+Average pickups per day for an hour
+= pickups during that hour across the period / 61
+
+Average charge for a weekday
+= sum of eligible charges / eligible trip count
+
+Recorded tips per mile
+= total recorded tips / total valid miles

@@ -1,0 +1,5 @@
+median_by_country = df_5_9.groupby(["Country", "Sexuality_Group"])["ConvertedCompYearly"].median().unstack()
+country_counts = df_5_9.groupby(["Country", "Sexuality_Group"])["ResponseId"].nunique().unstack(fill_value=0)
+countries_valid = country_counts[(country_counts["Heterosexual"] >= 30) &(country_counts["LGBQ+"] >= 30)].index
+median_by_country_all = median_by_country.loc[countries_valid]
+salary_gap_all = ((median_by_country_all["LGBQ+"] /median_by_country_all["Heterosexual"]) - 1) * 100

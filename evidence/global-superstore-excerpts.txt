@@ -1,0 +1,4 @@
+=B2&"|"&M2
+=IF(COUNTIF(Returns!$E$2:$E$1174,Z2)>0,"Yes","No")
+=IF(AA2="Yes",0,T2)
+=IFERROR(AC2/AB2,0)

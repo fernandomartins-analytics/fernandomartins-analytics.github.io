@@ -1,0 +1,48 @@
+Power BI visual references by report page. Names only, not DAX definitions.
+Executive Overview
+  ConvertedCompYearly
+  Country
+  DevType
+  Experience_YearsGroup
+  Global Pay Gap Dynamic
+  LGBQ Representation Dynamic
+  Management Gap Dynamic
+  Management Rate
+  Sexuality_Group
+  Total Participants
+Talent Representation
+  Country
+  DevType
+  Experience_YearsGroup
+  Global Representation Benchmark
+  LGBQ Participants
+  LGBQ Participants Display
+  LGBQ Representation Dynamic
+  LGBQ Representation Eligible
+  ResponseId
+  Sexuality_Group
+  Total Participants
+Pay Equity
+  ConvertedCompYearly
+  Country
+  Country Pay Gap Dynamic
+  DevType
+  Experience_YearsGroup
+  Global Pay Gap Dynamic
+  Heterosexual Median Salary
+  Heterosexual Median Salary Display
+  LGBQ Median Salary
+  LGBQ Median Salary Display
+  Role Pay Gap Dynamic
+  Sexuality_Group
+Career Progression
+  Country
+  DevType
+  Experience_YearsGroup
+  Heterosexual Management Rate
+  ICorPM
+  LGBQ Management Rate
+  Management Gap Dynamic
+  Management Gap by Experience
+  ResponseId
+  Sexuality_Group
